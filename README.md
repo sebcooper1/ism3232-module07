@@ -1,6 +1,6 @@
 # Spokewell Bike Repair Support Agent
 
-[![Demo video](https://img.youtube.com/vi/eTRixMXgaXo/0.jpg)](https://www.youtube.com/watch?v=eTRixMXgaXo)
+[![Demo video](https://img.youtube.com/vi/82c7rkuWlKU/0.jpg)](https://www.youtube.com/watch?v=82c7rkuWlKU)
 
 ## What it does
 
