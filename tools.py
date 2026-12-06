@@ -33,6 +33,7 @@ class SpokewellTools:
                     f"Repair {repair['repair_ticket_id']} is {repair['status']}. "
                     f"Expected pickup date: {repair['pickup_date']}."
                 )
+
         return "No repair with that ID was found. Repair IDs look like R200."
 
     def check_part(self, part_name):

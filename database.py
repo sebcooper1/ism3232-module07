@@ -162,3 +162,14 @@ def set_part_stock(db_file, name, stock):
         "UPDATE parts SET quantity_in_stock = ? WHERE part_name = ?",
         (stock, name),
     )
+
+
+def reset_database(db_file):
+    """Delete all three tables and rebuild them from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS parts")
+    conn.execute("DROP TABLE IF EXISTS repairs")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
