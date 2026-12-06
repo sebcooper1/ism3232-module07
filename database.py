@@ -146,3 +146,19 @@ def reject_request(db_file, number):
     )
 
     return f"Request {number} rejected."
+
+
+def repairs_by_status(db_file):
+    sql = (
+        "SELECT status, COUNT(*) AS repairs "
+        "FROM repairs GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def set_part_stock(db_file, name, stock):
+    change(
+        db_file,
+        "UPDATE parts SET quantity_in_stock = ? WHERE part_name = ?",
+        (stock, name),
+    )

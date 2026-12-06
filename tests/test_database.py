@@ -72,3 +72,25 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.approve_request(db_file, number) == "Request 1 is already rejected."
 
     assert database.waiting_requests(db_file) == []
+
+
+def test_repairs_by_status(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.repairs_by_status(db_file)
+    assert report == [
+        {"status": "completed", "repairs": 1},
+        {"status": "in_progress", "repairs": 2},
+        {"status": "waiting", "repairs": 2},
+    ]
+
+
+def test_set_part_stock(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_part_stock(db_file, "Kickstand", 15)
+    assert database.find_part(db_file, "Kickstand")["quantity_in_stock"] == 15
+
+
+def test_set_part_stock_leaves_other_parts(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_part_stock(db_file, "Kickstand", 15)
+    assert database.find_part(db_file, "Chain")["quantity_in_stock"] == 10
